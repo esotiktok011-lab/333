@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>333</title>
+<meta name="claude:search" content="Página de entrada del servidor de Discord 333. Muestra un video de fondo, un botón con el logo 333 para entrar y un enlace para unirse al Discord, con música de fondo. Estilo oscuro urbano con detalles azules.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#000;--fg:#fff;--blue:#2f6fe8;--card:rgba(0,0,0,.55);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#fff}}
+:root[data-theme="dark"]{--bg:#000;--fg:#fff}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.45) saturate(1.1);transition:filter 1.2s}
+body.in #bg{filter:brightness(.7) saturate(1.2)}
+.shade{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.75) 100%)}
+.stage{position:relative;z-index:2;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:24px 20px;text-align:center;overflow-y:auto;overflow-x:hidden}
+#enter{background:none;border:0;cursor:pointer;padding:12px;animation:pulse 2.4s ease-in-out infinite;transition:transform .8s,opacity .8s}
+#enter img{width:min(82vw,560px,95vh);max-height:45vh;object-fit:contain;display:block;position:relative;left:5%;filter:drop-shadow(0 0 28px rgba(47,111,232,.55))}
+#enter:hover{transform:scale(1.05)}
+.hint{margin-top:18px;font-size:13px;letter-spacing:.35em;text-transform:uppercase;opacity:.75;animation:blink 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes blink{50%{opacity:.25}}
+#intro{display:flex;flex-direction:column;align-items:center;transition:opacity .7s,transform .7s}
+body.in #intro{opacity:0;transform:scale(1.15);pointer-events:none;position:absolute}
+#main{display:none;flex-direction:column;align-items:center;gap:26px;opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}
+body.in #main{display:flex}
+body.show #main{opacity:1;transform:none}
+#main .logo{width:min(68vw,420px);max-height:28vh;object-fit:contain;position:relative;left:5%;filter:drop-shadow(0 0 24px rgba(47,111,232,.6))}
+.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:26px 28px;max-width:420px;width:100%}
+.card p{margin:0 0 18px;font-size:16px;line-height:1.5;opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;padding:14px 26px;border-radius:999px;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 rgba(47,111,232,0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(47,111,232,.55)}
+.btn svg{width:22px;height:22px;fill:#fff}
+.link{display:block;margin-top:14px;font-size:13px;opacity:.6;word-break:break-all}
+.btn.alt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.btn.alt:hover{background:rgba(255,255,255,.2);box-shadow:0 8px 30px rgba(255,255,255,.15)}
+.owner{margin:22px 0 12px;font-size:14px;opacity:.75}
+#music{position:fixed;z-index:3;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center}
+body.in #music{display:flex}
+#music svg{width:22px;height:22px;fill:#fff}
+#music .off{display:none}
+#music.muted .on{display:none}
+#music.muted .off{display:block}
+
+/* Celulares y pantallas verticales: el video se ve completo, sin zoom */
+@media (orientation:portrait){
+  #bg{object-fit:contain;top:50%;height:auto;max-height:100%;transform:translateY(-50%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  .shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.1) 20%,rgba(0,0,0,.7) 100%)}
+}
+@media (max-width:480px){
+  .stage{padding:20px 16px}
+  #main{gap:20px;width:100%}
+  .card{padding:22px 18px;border-radius:16px}
+  .card p{font-size:15px;margin-bottom:16px}
+  .btn{width:100%;justify-content:center;padding:14px 18px;font-size:15px}
+  .hint{font-size:11px;letter-spacing:.28em}
+  #music{width:42px;height:42px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .stage{padding:12px 20px}
+  #enter img{max-height:55vh}
+  #main{gap:12px}
+  #main .logo{max-height:22vh}
+  .card{padding:14px 18px}
+  .card p{margin-bottom:10px;font-size:14px}
+  .owner{margin:12px 0 8px}
+}
+</style>
+</head>
+<body>
+<video id="bg" src="bg.mp4" autoplay muted loop playsinline></video>
+<div class="shade"></div>
+<audio id="song" loop preload="auto"></audio>
+
+<main class="stage">
+  <div id="intro">
+    <button id="enter" aria-label="Entrar"><img src="logo.png" alt="333"></button>
+    <div class="hint">toca para entrar</div>
+  </div>
+
+  <section id="main">
+    <img class="logo" src="logo.png" alt="333">
+    <div class="card">
+      <p>Únete al servidor oficial del 333 en Discord.</p>
+      <a class="btn" id="dlink" href="https://discord.gg/eA9r9CFEK" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-6.4 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.1-.3 13.7.1 18.2a20 20 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a20 20 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8.3 15.5c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z"/></svg>
+        UNIRME AL DISCORD
+      </a>
+      <a class="link" href="https://discord.gg/eA9r9CFEK" target="_blank" rel="noopener">discord.gg/eA9r9CFEK</a>
+      <p class="owner">Síguelo en TikTok</p>
+      <a class="btn alt" href="https://www.tiktok.com/@kerry33.3" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.7a7.6 7.6 0 0 0 4.4 1.4V6.8a4.4 4.4 0 0 1-4.4-4.8Z"/></svg>
+        @KERRY33.3
+      </a>
+    </div>
+  </section>
+</main>
+
+<button id="music" aria-label="Música">
+  <svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v2.2l2.5 2.5V12ZM19 12a7 7 0 0 1-.9 3.4l1.5 1.5A9 9 0 0 0 21 12a9 9 0 0 0-7-8.8v2.1A7 7 0 0 1 19 12ZM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.3a7 7 0 0 1-2.3 1.2v2.1a9 9 0 0 0 3.7-1.9l2 2 1.3-1.3L4.3 3ZM12 4 9.9 6.1 12 8.2V4Z"/></svg>
+</button>
+
+<script>
+// ===== CONFIGURACIÓN =====
+// Archivo de música (debe estar en la misma carpeta que index.html).
+// Para cambiarla, reemplaza musica.mp3 o cambia el nombre aquí.
+var MUSIC_SRC = "musica.mp3";
+var MUSIC_VOLUME = 0.6;
+// =========================
+var song = document.getElementById('song');
+var bg = document.getElementById('bg');
+var btn = document.getElementById('music');
+song.src = MUSIC_SRC; song.volume = MUSIC_VOLUME;
+try { bg.play(); } catch(e) {}
+document.getElementById('enter').addEventListener('click', function(){
+  document.body.classList.add('in');
+  setTimeout(function(){ document.body.classList.add('show'); }, 350);
+  song.play().catch(function(){ btn.classList.add('muted'); });
+  bg.play().catch(function(){});
+});
+btn.addEventListener('click', function(){
+  if (song.paused) { song.play(); btn.classList.remove('muted'); }
+  else { song.pause(); btn.classList.add('muted'); }
+});
+</script>
+</body>
+</html>
